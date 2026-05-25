@@ -70,11 +70,15 @@ SculptorTS is split into small packages with clear responsibilities.
   -> no internal Sculptor dependencies
 ```
 
-## Repo Layout
+## Package Groups
 
-- `app/` - sample app workspace
-- `packages/` - published packages
-- `tests/` - repository-level regression tests
+Sculptor ships these packages together:
+
+- runtime and app startup
+- routing and route assembly
+- config loading
+- logging
+- CLI and scaffold templates
 
 Next:
 

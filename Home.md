@@ -17,6 +17,7 @@ SculptorTS is a TypeScript-first, Express-powered framework for building APIs wi
 ## Quick Start
 
 ```bash
+npm i -g @sculptor/cli
 sc new demo
 cd demo
 sc dev

@@ -1,16 +1,14 @@
 # Testing
 
-SculptorTS uses Vitest in both the repository and scaffolded apps.
+SculptorTS uses Vitest in scaffolded apps.
 
-## Repository Tests
+## App Tests
 
-From the repo root:
+Run the test suite from the app root:
 
 ```bash
-npm test
+sc test
 ```
-
-The root `pretest` step builds the workspace packages first, then Vitest runs the repository tests.
 
 ## Generated App Tests
 

@@ -5,37 +5,40 @@
 - Node.js
 - npm
 
-The repo is set up as an npm workspace monorepo.
-
-## From Source
-
-Clone the repository and install dependencies:
+## Install the CLI
 
 ```bash
-npm install
+npm i -g @sculptor/cli
 ```
+
+That gives you the `sc` command for scaffolding and running Sculptor apps.
 
 ## Create a New App
 
-Use the CLI to scaffold a new app:
+Create an app with the CLI:
 
 ```bash
 sc new demo
+cd demo
 ```
 
-That command creates a new Sculptor app with the default package set and scaffold files.
+The scaffold creates a working Sculptor app with the framework packages wired in, including:
 
-## Workspace Layout
+- `@sculptor/core`
+- `@sculptor/router`
+- `@sculptor/config`
+- `@sculptor/paws`
 
-The repository root includes:
-
-- `app/`
-- `packages/*`
-
-Root scripts are available for build, lint, and test workflows:
+## Start the App
 
 ```bash
-npm run build
-npm run lint
-npm test
+sc dev
+```
+
+## Verify the CLI
+
+You can check the installed CLI with:
+
+```bash
+sc --version
 ```

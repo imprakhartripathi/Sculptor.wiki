@@ -2,6 +2,12 @@
 
 The CLI is the user-facing command line for SculptorTS.
 
+Install it globally first:
+
+```bash
+npm i -g @sculptor/cli
+```
+
 ## Commands
 
 ### `sc new <app>`
@@ -83,6 +89,8 @@ The CLI only allows certain commands outside a Sculptor app root:
 - `sc version`
 
 The runtime commands require `sculptor.json` in the current app root.
+
+If `sc` conflicts with another command on your system, the package also exposes a `sculptor` binary.
 
 Next:
 
