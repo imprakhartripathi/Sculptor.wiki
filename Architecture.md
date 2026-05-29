@@ -29,7 +29,7 @@ The package index is a class decorated with `@Package({...})`, usually in `src/<
 
 The registry is the app-level composition inventory used by the runtime.
 
-The v0.3.x docs treat it as the place where:
+The `v0.3.x` pre-release docs treat it as the place where:
 
 - packages are registered
 - controllers are exported

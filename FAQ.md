@@ -44,6 +44,8 @@ The runtime packages are:
 - `@sculptor/template-registry`
 - `@sculptor/cli`
 
+These are the current `v0.3.x` pre-release packages, with `@sculptor/di` starting at `0.1.1`.
+
 ## Does `req.ctx` exist by default?
 
 Yes. Sculptor-bootstrapped apps get a default request context on `req`.
