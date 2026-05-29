@@ -46,6 +46,7 @@ If `src/tests/runner.spec.ts` exists, the CLI runs that entrypoint. Otherwise it
 - `testing.generate = true` generates test files for scaffolded apps and generated resources
 - `testing.generate = false` disables generated test files
 - the test harness rewrites itself when new generated specs are added
+- package-aware generation keeps tests aligned with package indexes and generated marker blocks
 
 Next:
 

@@ -12,6 +12,8 @@ The router package exposes:
 - `@Delete(path)`
 - `@Use(...middlewares)`
 
+In the package-aware line, controllers often live alongside `@Service()` and `@Repository()` classes inside a package index.
+
 ## Example
 
 ```ts
@@ -31,6 +33,7 @@ export class HealthController {
 - `@Controller("/health")` groups routes under `/health`
 - `@Get("/")` registers a `GET` route relative to the controller prefix
 - `@Use()` can apply middleware at the class or method level
+- `@AutoInject()` is the explicit way to inject package services and repositories
 - the router scans controller metadata before the server starts
 
 ## Generation

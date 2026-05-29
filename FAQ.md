@@ -16,6 +16,12 @@ Yes. The router package supports functional routes on their own, and the CLI can
 
 Yes. The router package and runtime support controller-based routes and functional routes in the same app.
 
+## Do I need packages?
+
+No. Packages are first-class but optional.
+
+You can keep unpackaged controllers and routes in a hybrid app, or you can package feature slices with `@Package({...})` when you want stronger ownership and rebuild metadata.
+
 ## How does config loading work?
 
 `@sculptor/config` reads `sculptor.json`, `props.json`, and `.env`, then merges them with framework defaults and runtime overrides.
@@ -26,14 +32,21 @@ When `testing.generate = true`, the CLI writes spec files for scaffolded resourc
 
 ## What packages should I install?
 
-For a new app scaffold, use the CLI and let it install the framework packages it needs. The runtime packages are:
+For a new app scaffold, use the CLI and let it install the framework packages it needs.
+
+The runtime packages are:
 
 - `@sculptor/core`
 - `@sculptor/router`
 - `@sculptor/config`
 - `@sculptor/paws`
-- `@sculptor/cli`
+- `@sculptor/di`
 - `@sculptor/template-registry`
+- `@sculptor/cli`
+
+## Does `req.ctx` exist by default?
+
+Yes. Sculptor-bootstrapped apps get a default request context on `req`.
 
 ## How does the runtime determine the port?
 
@@ -46,6 +59,12 @@ The runtime checks:
 
 If the port is `0`, the runtime reports the actual bound port.
 
+## What does `sc update` do?
+
+`sc update` updates the globally installed `@sculptor/cli` only.
+
+It does not update runtime packages globally.
+
 ## Where do I start reading the code?
 
 Start with:
@@ -55,3 +74,4 @@ Start with:
 - `packages/router/README.md`
 - `packages/config/README.md`
 - `packages/cli/README.md`
+- `packages/di/README.md`

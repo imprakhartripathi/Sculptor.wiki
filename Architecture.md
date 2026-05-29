@@ -6,20 +6,37 @@ SculptorTS keeps framework behavior split across a small runtime and a set of fo
 
 1. the app entrypoint loads the registry
 2. `startApp()` or `bootstrapApp()` loads config
-3. runtime config determines the port and router prefix
-4. controller metadata and functional routes are assembled into an Express router
+3. the runtime resolves packages and flattens package composition
+4. controller metadata, services, repositories, and functional routes are assembled into an Express router
 5. middleware is attached
 6. the server starts listening unless `listen: false` is requested
 
+## Package Index Contract
+
+Package indexes are the primary package contract.
+
+Each package owns:
+
+- exports
+- runtime composition
+- scanner metadata
+- package metadata
+- rebuild metadata
+
+The package index is a class decorated with `@Package({...})`, usually in `src/<package>/index.ts`.
+
 ## Registry
 
-The registry is the app-level route inventory used by the runtime.
+The registry is the app-level composition inventory used by the runtime.
 
-The repo docs show it as the place where:
+The v0.3.x docs treat it as the place where:
 
+- packages are registered
 - controllers are exported
+- services are exported
+- repositories are exported
 - routes are exported
-- services are available to the app
+- middleware is exported
 
 ## Routing Assembly
 
@@ -46,16 +63,17 @@ Interpolation resolves `${VAR}` values recursively.
 `@sculptor/core`:
 
 - loads config
-- creates the app router
+- flattens package and registry composition
 - attaches middleware
 - binds the server
+- exposes `req.ctx`
 - logs the listening port and localhost URL
 
 It also exposes `bootstrapApp({ listen: false })` for flows that only need validation.
 
 ## Request Lifecycle
 
-- the request gets a lightweight context object
+- the request gets a lightweight context object on `req`
 - middleware can extend that request context
 - handlers can return or write a response directly
 - framework errors pass through the shared error hook when configured

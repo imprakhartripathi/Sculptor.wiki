@@ -21,6 +21,7 @@ users.at("/verify-token").patch((req, res) => res.json({ ok: true }));
 - `users.get(handler)` registers `GET /users`
 - `users.at("/verify-token").patch(handler)` registers a nested scoped route
 - `users.use(...)` attaches middleware in the current scope
+- functional routes coexist with package-based controller trees
 
 ## Route Generation
 

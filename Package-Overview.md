@@ -8,9 +8,16 @@ SculptorTS is split into small packages with clear responsibilities.
 
 - boots the HTTP server
 - loads config
-- mounts controllers and routes
-- exposes request context and error hooks
+- mounts controllers, routes, and package-composed runtime pieces
+- exposes `req.ctx` and error hooks
 - supports `bootstrapApp({ listen: false })` for validation and CI flows
+
+### `@sculptor/di`
+
+- defines `@Service()`, `@Repository()`, `@Middleware()`, `@Package()`, and `@AutoInject()`
+- resolves singleton providers lazily
+- supports constructor and property injection
+- exposes package metadata for package-aware runtime composition
 
 ### `@sculptor/router`
 
@@ -39,9 +46,17 @@ SculptorTS is split into small packages with clear responsibilities.
 
 - scaffolds apps
 - runs app commands
-- generates controllers, services, modules, middleware, types, and routes
+- generates controllers, services, repositories, middleware, types, routes, and packages
 - manages config commands
+- manages package registry sync and diagnostics
+- generates `AGENTS.md`
 - recovers missing template-registry installs when needed
+
+### `@sculptor/template-registry`
+
+- stores scaffold templates and generator templates
+- keeps template text out of CLI command code
+- organizes templates under `src/registry/templates/`
 
 ## Package Relationships
 
@@ -55,6 +70,7 @@ SculptorTS is split into small packages with clear responsibilities.
   -> @sculptor/config
   -> @sculptor/paws
   -> @sculptor/router
+  -> @sculptor/di
 
 @sculptor/paws
   -> @sculptor/config
@@ -68,6 +84,9 @@ SculptorTS is split into small packages with clear responsibilities.
 
 @sculptor/template-registry
   -> no internal Sculptor dependencies
+
+@sculptor/di
+  -> no internal Sculptor dependencies
 ```
 
 ## Package Groups
@@ -77,6 +96,7 @@ Sculptor ships these packages together:
 - runtime and app startup
 - routing and route assembly
 - config loading
+- explicit injection and package metadata
 - logging
 - CLI and scaffold templates
 

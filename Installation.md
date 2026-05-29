@@ -3,7 +3,7 @@
 ## Requirements
 
 - Node.js
-- npm
+- a package manager such as npm, pnpm, or yarn
 
 ## Install the CLI
 
@@ -28,6 +28,8 @@ The scaffold creates a working Sculptor app with the framework packages wired in
 - `@sculptor/router`
 - `@sculptor/config`
 - `@sculptor/paws`
+- `@sculptor/di`
+- `@sculptor/template-registry`
 
 ## Start the App
 

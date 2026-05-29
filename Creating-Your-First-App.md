@@ -16,16 +16,20 @@ The scaffolded app includes the framework wiring you need to start building:
 - `props.json`
 - `src/main.ts`
 - `src/registry.ts`
-- `src/app/...`
+- `src/<package>/index.ts` for package-owned features
+- `sculptor.packages.json`
+- `AGENTS.md` when generated
 - `src/tests/...` when test generation is enabled
 
 ## Typical Workflow
 
 1. Scaffold the app with `sc new`.
 2. Open `sculptor.json` and `props.json` to set routing, logging, port, and test generation.
-3. Add controllers or functional routes.
+3. Add package indexes with `sc g pkg <name>` or keep simple features unpackaged when you want a lighter app.
 4. Run `sc dev` while editing.
-5. Run `sc test` before you publish or share the app.
+5. Run `sc sync` to keep the package registry aligned.
+6. Run `sc doctor` if you want a calm compatibility and health report.
+7. Run `sc test` before you publish or share the app.
 
 ## Example
 

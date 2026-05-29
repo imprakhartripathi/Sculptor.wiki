@@ -24,27 +24,36 @@ The merged config drives:
 - test generation
 - port and prefix
 
-## 3. Registry Loading
+## 3. Package Resolution
 
-The app registry provides the controllers and routes that belong to the app.
+The runtime resolves package indexes first.
+
+- package metadata is read from `@Package({...})`
+- package ownership is tracked in `sculptor.packages.json`
+- package composition is flattened into runtime arrays
+
+## 4. Registry Loading
+
+The app registry provides the global composition for the app.
 
 The runtime uses that registry instead of hard-wiring route registration in `src/main.ts`.
 
-## 4. Router Creation
+## 5. Router Creation
 
 `@sculptor/router` assembles controllers and functional routes into an Express router.
 
 It also rejects duplicate routes before the server starts.
 
-## 5. Middleware Registration
+## 6. Middleware Registration
 
 Middleware can be attached:
 
 - at controller class level
 - at controller method level
 - inside functional router scopes
+- directly in the global registry
 
-## 6. Server Startup
+## 7. Server Startup
 
 The runtime resolves the port in this order:
 
@@ -55,9 +64,10 @@ The runtime resolves the port in this order:
 
 If `listen: false` is set, the runtime stops after bootstrapping and does not bind a socket.
 
-## 7. Request Handling
+## 8. Request Handling
 
 - the request enters the Express app
+- `req.ctx` is available
 - middleware runs
 - the matched route handler runs
 - framework errors go through the configured error hook when present

@@ -2,6 +2,31 @@
 
 The CLI generator layer is backed by `@sculptor/template-registry`.
 
+## Package-Aware Generation
+
+Package-aware generation creates or updates a package index and package-local files together.
+
+```bash
+sc g pkg user
+sc g pkg user in src/app/pkgs
+sc g pkg user -p=user
+```
+
+Rules:
+
+- with `-p`, `-pkg`, `-package`, `--p`, `--pkg`, or `--package`, the target is package-relative
+- without a package flag, `in` is project-relative
+- package names are exact and are not singularized or pluralized
+- generated package indexes use marker blocks so manual code outside generated regions survives regeneration
+
+Generated package output includes:
+
+- `index.ts`
+- controller
+- service
+- repository
+- dto/types support
+
 ## Controller
 
 ```bash
@@ -18,7 +43,8 @@ Generated files:
 Default behavior:
 
 - controller-first output
-- `--functional` adds paired route and handler files
+- `--functional` adds paired functional files
+- generated services and repositories use explicit decorators in the current release line
 
 ## Service
 
@@ -30,6 +56,21 @@ sc g s user
 Generated file:
 
 - `src/app/services/user.service.ts`
+
+Services are generated with `@Service()` in the v0.3.x line.
+
+## Repository
+
+```bash
+sc generate repository user
+sc g repo user
+```
+
+Generated file:
+
+- `src/app/repositories/user.repository.ts`
+
+Repositories are generated with `@Repository()` in the v0.3.x line.
 
 ## Module
 
@@ -52,6 +93,11 @@ sc g mw auth
 Generated file:
 
 - `src/app/middlewares/auth.middleware.ts`
+
+Default generation stays functional:
+
+- middlewares are generated as normal request handlers by default
+- class-based middleware can be layered later, but it is not the default scaffold style
 
 Test generation:
 
@@ -95,6 +141,7 @@ Route generation always emits the paired functional route and handler files.
 - types default to `src/app/types`
 - route generation uses `FunctionalRouter(prefix)`
 - generated specs are added to the test harness when test generation is enabled
+- generated package indexes only mutate the generated marker blocks, not the surrounding hand-written code
 
 Next:
 

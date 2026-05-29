@@ -1,9 +1,10 @@
 # Middleware
 
-Middleware is attached in two places:
+Middleware is attached in a few places:
 
 - controller classes and methods via `@Use()`
 - functional router scopes via `use()`
+- the global registry via Express `RequestHandler`s
 
 ## Controller Middleware
 
@@ -31,6 +32,12 @@ const users = FunctionalRouter("/users");
 users.use((_req, _res, next) => next());
 ```
 
+## Semantic Middleware Decorator
+
+`@Middleware()` is available through the DI package as a semantic decorator for package metadata and future extensibility.
+
+It does not force class-based middleware generation by default.
+
 ## Generation
 
 The CLI can generate middleware artifacts:
@@ -44,6 +51,8 @@ Generated output:
 
 - `src/app/middlewares/auth.middleware.ts`
 - `src/tests/auth.middleware.spec.ts` when test generation is enabled
+
+Default middleware generation stays functional and explicit.
 
 Next:
 
