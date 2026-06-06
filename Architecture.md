@@ -22,16 +22,19 @@ Each package owns:
 - scanner metadata
 - package metadata
 - rebuild metadata
+- helper-linked file metadata
 
-The package index is a class decorated with `@Package({...})`, usually in `src/<package>/index.ts`.
+The package index is usually `src/<package>/index.ts` and is bound with `@Package({...})` or a functional package factory depending on the selected scaffold mode.
 
 ## Registry
 
 The registry is the app-level composition inventory used by the runtime.
 
-The `v0.3.x` pre-release docs treat it as the place where:
+The `v0.3.9` pre-release docs treat it as the place where:
 
 - packages are registered
+- exact file ownership is tracked
+- helper-tagged files are treated as intentional extras, not registry noise
 - controllers are exported
 - services are exported
 - repositories are exported

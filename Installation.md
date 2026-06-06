@@ -31,6 +31,8 @@ The scaffold creates a working Sculptor app with the framework packages wired in
 - `@sculptor/di`
 - `@sculptor/template-registry`
 
+You can then generate package slices, functional routes, or hybrid output with the CLI.
+
 ## Start the App
 
 ```bash

@@ -12,7 +12,7 @@ The router package exposes:
 - `@Delete(path)`
 - `@Use(...middlewares)`
 
-In the package-aware line, controllers often live alongside `@Service()` and `@Repository()` classes inside a package index.
+In the package-aware line, controllers often live alongside `@Service()` and `@Repository()` classes inside a package index. In functional mode, the generator emits functional routes and handlers instead of a controller class.
 
 ## Example
 
@@ -46,7 +46,7 @@ sc g c user
 ```
 
 By default, controller generation is controller-first.
-Pass `--functional` if you want the paired functional route files too.
+Pass `--functional`, `-f`, `-fun`, or `--fun` if you want the paired functional route files too.
 
 Next:
 

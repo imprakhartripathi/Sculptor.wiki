@@ -2,7 +2,7 @@
 
 SculptorTS is split into small packages with clear responsibilities.
 
-This page describes the `v0.3.x` pre-release package line.
+This page describes the `v0.3.9` pre-release package line.
 
 ## Packages
 
@@ -13,6 +13,7 @@ This page describes the `v0.3.x` pre-release package line.
 - mounts controllers, routes, and package-composed runtime pieces
 - exposes `req.ctx` and error hooks
 - supports `bootstrapApp({ listen: false })` for validation and CI flows
+- keeps functional package exports as package metadata rather than DI providers
 
 ### `@sculptor/di`
 
@@ -20,6 +21,7 @@ This page describes the `v0.3.x` pre-release package line.
 - resolves singleton providers lazily
 - supports constructor and property injection
 - exposes package metadata for package-aware runtime composition
+- supports functional package, service, repository, controller, and handler types for generated package indexes
 
 ### `@sculptor/router`
 
@@ -53,6 +55,7 @@ This page describes the `v0.3.x` pre-release package line.
 - manages package registry sync and diagnostics
 - generates `AGENTS.md`
 - recovers missing template-registry installs when needed
+- supports exact file registry flows, package registry commands, and class/functional/hybrid generator modes
 
 ### `@sculptor/template-registry`
 

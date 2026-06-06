@@ -8,6 +8,7 @@ SculptorTS is organized as a small set of packages that work together:
 - `@sculptor/di` provides explicit injection and package metadata
 - `@sculptor/paws` prints logs
 - `@sculptor/cli` scaffolds apps, generates resources, and keeps package metadata in sync
+- `@sculptor/template-registry` owns scaffold and generator templates
 
 The fastest way to get started is to install the CLI globally, scaffold an app, and run it from the app root.
 

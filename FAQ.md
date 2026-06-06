@@ -10,7 +10,7 @@ Sculptor supports:
 
 ## Can I use functional routes only?
 
-Yes. The router package supports functional routes on their own, and the CLI can scaffold functional output with `--functional` or `routing.style = "functional"`.
+Yes. The router package supports functional routes on their own, and the CLI can scaffold functional output with `--functional`, `-f`, `-fun`, or `--fun`, or by setting `routing.style = "functional"`.
 
 ## Can I combine controllers and routes?
 
@@ -21,6 +21,8 @@ Yes. The router package and runtime support controller-based routes and function
 No. Packages are first-class but optional.
 
 You can keep unpackaged controllers and routes in a hybrid app, or you can package feature slices with `@Package({...})` when you want stronger ownership and rebuild metadata.
+
+Package slices can also use functional services, repositories, and package factories when you want the generated package contract to stay explicit but lightweight.
 
 ## How does config loading work?
 
@@ -44,7 +46,7 @@ The runtime packages are:
 - `@sculptor/template-registry`
 - `@sculptor/cli`
 
-These are the current `v0.3.x` pre-release packages, with `@sculptor/di` starting at `0.1.1`.
+These are the current `v0.3.9` pre-release packages, with `@sculptor/di` starting at `0.1.6`.
 
 ## Does `req.ctx` exist by default?
 
@@ -66,6 +68,14 @@ If the port is `0`, the runtime reports the actual bound port.
 `sc update` updates the globally installed `@sculptor/cli` only.
 
 It does not update runtime packages globally.
+It also prints a clean message instead of a raw stack trace when run outside an app root.
+
+## How do package registry commands behave?
+
+- `sc reg`, `sc ureg`, and `sc rm` resolve exact file paths
+- `sc reg pkg <name>` and `sc rm pkg <name>` manage packages in the central registry
+- package names are exact and are not normalized by pluralization rules
+- helper-tagged files are preserved in the registry so they do not create sync noise
 
 ## Where do I start reading the code?
 

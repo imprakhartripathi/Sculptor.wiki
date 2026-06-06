@@ -2,13 +2,16 @@
 
 SculptorTS is a TypeScript-first, Express-based framework for building APIs with decorator controllers, functional routers, or both together.
 
-The current `v0.3.x` pre-release line is package-aware, registry-aware, scanner-aware, AI-aware, DI-enabled, and still lightweight.
+The current `v0.3.9` pre-release line is package-aware, registry-aware, scanner-aware, AI-aware, DI-enabled, and still lightweight.
 
 Expect minor changes and fixes until `v1.0.0`.
 
 ## What It Includes
 
 - package indexes with `@Package({...})`
+- functional package factories alongside class-based package indexes
+- exact package names with no hidden singular/plural normalization
+- exact file registration, unregistering, and removal flows
 - explicit DI through `@sculptor/di`
 - registry-backed package tracking through `sculptor.packages.json`
 - decorator routing, functional routing, and hybrid routing
@@ -16,6 +19,8 @@ Expect minor changes and fixes until `v1.0.0`.
 - `AGENTS.md` generation for AI coding agents
 - config loading from `sculptor.json`, `props.json`, and `.env`
 - `@sculptor/paws` logging with dog mode personalities
+- calm diagnostics with `sc doctor`
+- `sc update` scoped to the global CLI only
 
 ## Quick Start
 
@@ -32,6 +37,8 @@ Then:
 sc g pkg user
 sc doctor
 sc sync
+sc reg pkg user
+sc rm pkg user
 ```
 
 ## Start Here

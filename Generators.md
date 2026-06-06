@@ -17,7 +17,9 @@ Rules:
 - with `-p`, `-pkg`, `-package`, `--p`, `--pkg`, or `--package`, the target is package-relative
 - without a package flag, `in` is project-relative
 - package names are exact and are not singularized or pluralized
+- path fragments supplied to `in` can use `/` or `.` separators and are normalized before writing
 - generated package indexes use marker blocks so manual code outside generated regions survives regeneration
+- package registry entries track `registered` state and helper tags
 
 Generated package output includes:
 
@@ -26,6 +28,7 @@ Generated package output includes:
 - service
 - repository
 - dto/types support
+- functional package factories when functional mode is selected
 
 ## Controller
 
@@ -43,8 +46,9 @@ Generated files:
 Default behavior:
 
 - controller-first output
-- `--functional` adds paired functional files
+- `--functional`, `-f`, `-fun`, and `--fun` add paired functional files
 - generated services and repositories use explicit decorators in the current release line
+- functional generation emits function-based services, repositories, route handlers, and package factories
 
 ## Service
 
@@ -57,7 +61,7 @@ Generated file:
 
 - `src/app/services/user.service.ts`
 
-Services are generated with `@Service()` in the `v0.3.x` pre-release line.
+Services are generated with `@Service()` in the `v0.3.9` pre-release line.
 
 ## Repository
 
@@ -70,7 +74,7 @@ Generated file:
 
 - `src/app/repositories/user.repository.ts`
 
-Repositories are generated with `@Repository()` in the `v0.3.x` pre-release line.
+Repositories are generated with `@Repository()` in the `v0.3.9` pre-release line.
 
 ## Module
 
@@ -98,6 +102,7 @@ Default generation stays functional:
 
 - middlewares are generated as normal request handlers by default
 - class-based middleware can be layered later, but it is not the default scaffold style
+- `@Middleware()` is still available as a semantic decorator for package metadata and future extensibility
 
 Test generation:
 
@@ -134,6 +139,7 @@ Generated files:
 - `src/tests/user.route.spec.ts` when testing generation is enabled
 
 Route generation always emits the paired functional route and handler files.
+When controller generation uses `--functional`, the CLI emits paired functional route and handler files instead of only the controller class.
 
 ## Output Rules
 
@@ -142,6 +148,7 @@ Route generation always emits the paired functional route and handler files.
 - route generation uses `FunctionalRouter(prefix)`
 - generated specs are added to the test harness when test generation is enabled
 - generated package indexes only mutate the generated marker blocks, not the surrounding hand-written code
+- functional package indexes use `handlers`, `services`, `repositories`, and `customLinkedHelper` in the emitted package contract
 
 Next:
 

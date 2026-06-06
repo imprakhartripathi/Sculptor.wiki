@@ -90,6 +90,7 @@ getConfig("app.port");
 - `routing.style = "decorator"` uses class-based controllers
 - `routing.style = "functional"` uses functional routing
 - `routing.style = "hybrid"` supports both
+- generation flags such as `--functional`, `-f`, `-fun`, and `--fun` opt into functional output when the CLI generates resources
 
 ## Testing Settings
 

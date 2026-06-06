@@ -53,6 +53,7 @@ Generated output:
 - `src/tests/auth.middleware.spec.ts` when test generation is enabled
 
 Default middleware generation stays functional and explicit.
+`@Middleware()` remains available as a semantic decorator for package metadata and future extensibility.
 
 Next:
 

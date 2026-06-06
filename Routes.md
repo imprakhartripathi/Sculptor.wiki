@@ -38,6 +38,7 @@ Generated output:
 - `src/app/handlers/user.route.handler.ts`
 
 The route generator always emits both files and uses `FunctionalRouter(prefix)`.
+When controller generation uses `--functional`, the CLI emits paired functional route and handler files instead of only the controller class.
 
 Next:
 

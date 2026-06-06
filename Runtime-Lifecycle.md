@@ -31,6 +31,8 @@ The runtime resolves package indexes first.
 - package metadata is read from `@Package({...})`
 - package ownership is tracked in `sculptor.packages.json`
 - package composition is flattened into runtime arrays
+- helper-tagged files stay tracked without creating sync noise
+- functional package metadata is preserved as package metadata, while constructable providers are what enter the DI container
 
 ## 4. Registry Loading
 
@@ -72,6 +74,7 @@ If `listen: false` is set, the runtime stops after bootstrapping and does not bi
 - the matched route handler runs
 - framework errors go through the configured error hook when present
 - the runtime prints the bound port and localhost URL
+- `sc dev` and `sc start` surface clean, user-facing errors when run outside an app root
 
 Next:
 

@@ -78,6 +78,8 @@ sc sync
 sc sync -p=health
 ```
 
+Package targets accept exact names only and support `-p`, `--p`, `-pkg`, `--pkg`, `-package`, and `--package`.
+
 ### `sc ls` / `sc list`
 
 Prints tree and package diagnostics.
@@ -88,6 +90,8 @@ sc ls -t
 sc list -t -package=health
 ```
 
+Tree view aliases also include `-tree` and `--t`.
+
 ### `sc pkg` / `sc package`
 
 Prints package diagnostics.
@@ -97,6 +101,8 @@ sc pkg health
 sc package health
 ```
 
+Package diagnostics use exact package names and can inspect package ownership, index paths, and tracked files.
+
 ### `sc reg` / `sc register` / `sc r`
 
 Registers a file in the package registry.
@@ -104,6 +110,8 @@ Registers a file in the package registry.
 ```bash
 sc reg src/app/temp/temp.middleware.ts
 ```
+
+`sc reg pkg <name>` registers a package entry in the central registry, while `sc reg <file>` resolves exact file names and confirms the target before mutating anything.
 
 ### `sc ureg` / `sc unreg` / `sc unregister` / `sc ur`
 
@@ -113,6 +121,8 @@ Unregisters a file from the package registry.
 sc unregister src/app/temp/temp.middleware.ts
 ```
 
+The same exact-path behavior applies here. Files are resolved before confirmation, and missing files fail cleanly.
+
 ### `sc rm` / `sc remove`
 
 Deletes a file and syncs the registry.
@@ -120,6 +130,8 @@ Deletes a file and syncs the registry.
 ```bash
 sc remove src/app/temp/temp.middleware.ts
 ```
+
+`sc rm pkg <name>` removes a package and its registry entry. The CLI refuses to delete package index files directly.
 
 ### `sc config`
 
@@ -146,12 +158,14 @@ It checks:
 - package index metadata
 - legacy registry shapes
 - compatibility warnings
+- functional package and helper metadata
 
 ### `sc update`
 
 Updates the globally installed `@sculptor/cli` only.
 
 It does not update runtime packages globally.
+It also prints clean errors without raw stack traces when run outside an app root.
 
 ## App Root Rule
 
@@ -185,6 +199,7 @@ sc g pkg user
 - `reg` -> `register`
 - `ureg` -> `unreg` -> `unregister` -> `ur`
 - `rm` -> `remove`
+- `sc g c user --functional`, `-f`, `-fun`, and `--fun` opt into paired functional generation
 
 ## Package Targets
 
