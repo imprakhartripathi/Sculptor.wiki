@@ -61,7 +61,7 @@ Generated file:
 
 - `src/app/services/user.service.ts`
 
-Services are generated with `@Service()` in the `v0.3.9` pre-release line.
+Services are generated with `@Service()` in the `v0.3.x` pre-release line.
 
 ## Repository
 
@@ -74,7 +74,7 @@ Generated file:
 
 - `src/app/repositories/user.repository.ts`
 
-Repositories are generated with `@Repository()` in the `v0.3.9` pre-release line.
+Repositories are generated with `@Repository()` in the `v0.3.x` pre-release line.
 
 ## Module
 

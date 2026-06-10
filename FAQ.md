@@ -46,7 +46,7 @@ The runtime packages are:
 - `@sculptor/template-registry`
 - `@sculptor/cli`
 
-These are the current `v0.3.9` pre-release packages, with `@sculptor/di` starting at `0.1.6`.
+These are the current `v0.3.x` pre-release packages, with `@sculptor/di` starting at `0.1.8`.
 
 ## Does `req.ctx` exist by default?
 
@@ -82,6 +82,10 @@ It also prints a clean message instead of a raw stack trace when run outside an 
 Start with:
 
 - `readme.md`
+- `docs/framework-lifecycle.md`
+- `docs/error-handling.md`
+- `docs/architecture.md`
+- `docs/application-patterns.md`
 - `packages/core/README.md`
 - `packages/router/README.md`
 - `packages/config/README.md`

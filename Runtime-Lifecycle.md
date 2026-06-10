@@ -2,6 +2,8 @@
 
 This is the lifecycle used by the runtime package.
 
+For the full boot and request story, see [[Framework Lifecycle]] and [[Error Handling]].
+
 ## 1. App Startup
 
 The app entrypoint calls `startApp()` from `@sculptor/core`.

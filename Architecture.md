@@ -30,7 +30,7 @@ The package index is usually `src/<package>/index.ts` and is bound with `@Packag
 
 The registry is the app-level composition inventory used by the runtime.
 
-The `v0.3.9` pre-release docs treat it as the place where:
+The `v0.3.x` pre-release docs treat it as the place where:
 
 - packages are registered
 - exact file ownership is tracked
@@ -40,6 +40,7 @@ The `v0.3.9` pre-release docs treat it as the place where:
 - repositories are exported
 - routes are exported
 - middleware is exported
+- helper-linked files can stay registered without forcing sync noise
 
 ## Routing Assembly
 
@@ -71,6 +72,7 @@ Interpolation resolves `${VAR}` values recursively.
 - binds the server
 - exposes `req.ctx`
 - logs the listening port and localhost URL
+- normalizes thrown errors into the framework error pipeline
 
 It also exposes `bootstrapApp({ listen: false })` for flows that only need validation.
 
