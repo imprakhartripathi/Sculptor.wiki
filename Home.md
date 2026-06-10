@@ -2,7 +2,7 @@
 
 SculptorTS is a TypeScript-first, Express-based framework for building APIs with decorator controllers, functional routers, or both together.
 
-The current `v1.0.1` release line is package-aware, registry-aware, scanner-aware, AI-aware, DI-enabled, and still lightweight.
+The current `v1.0.2` release line is package-aware, registry-aware, scanner-aware, AI-aware, DI-enabled, and still lightweight.
 
 Future changes should stay additive and backwards-conscious.
 

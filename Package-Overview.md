@@ -2,7 +2,7 @@
 
 SculptorTS is split into small packages with clear responsibilities.
 
-This page describes the `v1.0.1` release package line.
+This page describes the `v1.0.2` release package line.
 
 ## Packages
 

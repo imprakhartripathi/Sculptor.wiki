@@ -30,7 +30,7 @@ The package index is usually `src/<package>/index.ts` and is bound with `@Packag
 
 The registry is the app-level composition inventory used by the runtime.
 
-The `v1.0.1` release docs treat it as the place where:
+The `v1.0.2` release docs treat it as the place where:
 
 - packages are registered
 - exact file ownership is tracked
