@@ -45,7 +45,7 @@ Typical shape:
 - class-based controllers
 - functional routes alongside them
 - package indexes for feature ownership
-- generated functional routes under `/route` when needed to avoid collisions
+- generated functional routes under `/r/<package>` when needed to avoid collisions
 
 Best for:
 

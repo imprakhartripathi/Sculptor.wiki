@@ -46,7 +46,7 @@ The runtime packages are:
 - `@sculptor/template-registry`
 - `@sculptor/cli`
 
-These are the current `v0.3.x` pre-release packages, with `@sculptor/di` starting at `0.1.8`.
+These are the current `v1.0.1` release packages, with `@sculptor/di` at `1.0.1`.
 
 ## Does `req.ctx` exist by default?
 
