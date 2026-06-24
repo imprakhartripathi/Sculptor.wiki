@@ -11,6 +11,8 @@ SculptorTS keeps framework behavior split across a small runtime and a set of fo
 5. middleware is attached
 6. the server starts listening unless `listen: false` is requested
 
+In `v1.1.0`, the app entrypoint can supply a native Express builder through `startApp({ app })`, or let Sculptor create one internally when no builder is provided.
+
 ## Package Index Contract
 
 Package indexes are the primary package contract.
@@ -30,7 +32,7 @@ The package index is usually `src/<package>/index.ts` and is bound with `@Packag
 
 The registry is the app-level composition inventory used by the runtime.
 
-The `v1.0.2` release docs treat it as the place where:
+The `v1.1.0` release docs treat it as the place where:
 
 - packages are registered
 - exact file ownership is tracked
@@ -67,6 +69,8 @@ Interpolation resolves `${VAR}` values recursively.
 `@sculptor/core`:
 
 - loads config
+- discovers the app root automatically when `rootDir` is omitted
+- exposes a native Express builder through `createApp()`
 - flattens package and registry composition
 - attaches middleware
 - binds the server

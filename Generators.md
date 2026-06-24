@@ -61,7 +61,7 @@ Generated file:
 
 - `src/app/services/user.service.ts`
 
-Services are generated with `@Service()` in the `v1.0.2` release line.
+Services are generated with `@Service()` in the `v1.1.0` release line.
 
 ## Repository
 
@@ -74,7 +74,7 @@ Generated file:
 
 - `src/app/repositories/user.repository.ts`
 
-Repositories are generated with `@Repository()` in the `v1.0.2` release line.
+Repositories are generated with `@Repository()` in the `v1.1.0` release line.
 
 ## Module
 
@@ -149,6 +149,7 @@ When controller generation uses `--functional`, the CLI emits paired functional 
 - generated specs are added to the test harness when test generation is enabled
 - generated package indexes only mutate the generated marker blocks, not the surrounding hand-written code
 - functional package indexes use `handlers`, `services`, `repositories`, and `customLinkedHelper` in the emitted package contract
+- new scaffolds generate the native Express builder startup style for `v1.1.0`
 
 Next:
 

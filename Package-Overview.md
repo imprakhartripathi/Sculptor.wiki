@@ -2,7 +2,7 @@
 
 SculptorTS is split into small packages with clear responsibilities.
 
-This page describes the `v1.0.2` release package line.
+This page describes the `v1.1.0` release package line.
 
 ## Packages
 
@@ -10,9 +10,12 @@ This page describes the `v1.0.2` release package line.
 
 - boots the HTTP server
 - loads config
+- discovers the app root automatically when `rootDir` is omitted
+- exposes a native Express builder through `createApp()`
 - mounts controllers, routes, and package-composed runtime pieces
 - exposes `req.ctx` and error hooks
 - supports `bootstrapApp({ listen: false })` for validation and CI flows
+- supports `startApp({ app })` for builder-based startup
 - keeps functional package exports as package metadata rather than DI providers
 - emits normalized JSON error responses through the framework error pipeline
 
@@ -57,6 +60,7 @@ This page describes the `v1.0.2` release package line.
 - generates `AGENTS.md`
 - recovers missing template-registry installs when needed
 - supports exact file registry flows, package registry commands, and class/functional/hybrid generator modes
+- supports `sc update project` for version-aware project upgrades
 - provides clean app-root and runtime error messages without raw stack traces
 
 ### `@sculptor/template-registry`

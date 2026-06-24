@@ -46,7 +46,25 @@ The runtime packages are:
 - `@sculptor/template-registry`
 - `@sculptor/cli`
 
-These are the current `v1.0.2` release packages, with `@sculptor/di` at `1.0.2`.
+These are the current `v1.1.0` release packages, with the native Express builder and automatic root discovery included in `@sculptor/core`.
+
+## How do I configure native Express middleware?
+
+Use `createApp()` from `@sculptor/core`, then call the Express builder methods you already know:
+
+```ts
+import compression from "compression";
+import { createApp } from "@sculptor/core";
+
+const app = createApp();
+
+app.use(compression());
+app.disable("x-powered-by");
+```
+
+## How does project updating work?
+
+`sc update project` checks the latest published Sculptor version, warns before upgrading, and requires `--force` for major upgrades.
 
 ## Does `req.ctx` exist by default?
 
@@ -62,6 +80,10 @@ The runtime checks:
 4. default `3000`
 
 If the port is `0`, the runtime reports the actual bound port.
+
+## How does Sculptor find the app root?
+
+If you do not supply `rootDir`, Sculptor walks upward from `process.cwd()` and looks for `sculptor.json` first, then `props.json`. If neither is found, it falls back to `process.cwd()`.
 
 ## What does `sc update` do?
 

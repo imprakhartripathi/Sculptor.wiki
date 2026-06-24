@@ -22,33 +22,41 @@ The scaffolded app includes the framework wiring you need to start building:
 - `src/tests/...` when test generation is enabled
 - helper-linked file metadata for any helper files you intentionally register
 
+New `v1.1.0` scaffolds use the native Express builder startup style in `src/main.ts`, while legacy startup remains supported for older apps.
+
 ## Typical Workflow
 
 1. Scaffold the app with `sc new`.
 2. Open `sculptor.json` and `props.json` to set routing, logging, port, and test generation.
 3. Add package indexes with `sc g pkg <name>` or keep simple features unpackaged when you want a lighter app.
 4. Use `--functional`, `-f`, `-fun`, or `--fun` when you want functional output instead of class-based defaults.
-5. Run `sc dev` while editing.
-6. Run `sc sync` to keep the package registry aligned.
-7. Run `sc doctor` if you want a calm compatibility and health report.
-8. Run `sc test` before you publish or share the app.
+5. Use `createApp()` in `src/main.ts` when you want to configure native Express middleware, settings, or locals.
+6. Run `sc dev` while editing.
+7. Run `sc sync` to keep the package registry aligned.
+8. Run `sc doctor` if you want a calm compatibility and health report.
+9. Run `sc test` before you publish or share the app.
 
 ## Example
 
-The default scaffold boots the app through `@sculptor/core` and a registry export:
+The default scaffold boots the app through `@sculptor/core`, a registry export, and the native Express builder:
 
 ```ts
+import compression from "compression";
+import helmet from "helmet";
+
 import { paws } from "@sculptor/paws";
-import { startApp } from "@sculptor/core";
-import { fileURLToPath } from "node:url";
+import { createApp, startApp } from "@sculptor/core";
 import { registry } from "./registry.js";
 
-const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const app = createApp();
 
-process.env.SCULPTOR_ROOT_DIR = appRoot;
 paws.boot();
 
-void startApp({ registry, rootDir: appRoot });
+app.disable("x-powered-by");
+app.use(compression());
+app.use(helmet());
+
+void startApp({ registry, app });
 ```
 
 Next:

@@ -11,12 +11,19 @@ The app entrypoint calls `startApp()` from `@sculptor/core`.
 Typical scaffolded entrypoint:
 
 ```ts
-void startApp({ registry, rootDir: appRoot });
+import { createApp, startApp } from "@sculptor/core";
+
+const app = createApp();
+app.disable("x-powered-by");
+
+void startApp({ registry, app });
 ```
 
 ## 2. Config Loading
 
 The runtime loads `sculptor.json`, `props.json`, and `.env` through `@sculptor/config`.
+
+If `rootDir` is not supplied, Sculptor discovers the app root automatically by walking upward from `process.cwd()` and looking for `sculptor.json` first, then `props.json`.
 
 The merged config drives:
 

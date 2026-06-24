@@ -2,7 +2,7 @@
 
 SculptorTS is a TypeScript-first, Express-based framework for building APIs with decorator controllers, functional routers, or both together.
 
-The current `v1.0.2` release line is package-aware, registry-aware, scanner-aware, AI-aware, DI-enabled, and still lightweight.
+The current `v1.1.0` release line adds a native Express builder, automatic app root discovery, and builder-based startup while keeping `v1.0.x` startup paths working unchanged.
 
 Future changes should stay additive and backwards-conscious.
 
@@ -15,12 +15,16 @@ Future changes should stay additive and backwards-conscious.
 - explicit DI through `@sculptor/di`
 - registry-backed package tracking through `sculptor.packages.json`
 - decorator routing, functional routing, and hybrid routing
+- a native Express builder through `createApp()`
+- automatic root discovery through `findAppRoot()` and `resolveRootDir()`
+- backwards-compatible startup through `startApp({ registry, rootDir })` or `startApp({ registry, app })`
 - CLI scaffolding and generators
 - `AGENTS.md` generation for AI coding agents
 - config loading from `sculptor.json`, `props.json`, and `.env`
 - `@sculptor/paws` logging with dog mode personalities
 - calm diagnostics with `sc doctor`
 - `sc update` scoped to the global CLI only
+- `sc update project` for version-aware project upgrades
 - clean framework errors instead of raw Express HTML pages
 
 ## Quick Start

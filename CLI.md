@@ -167,6 +167,25 @@ Updates the globally installed `@sculptor/cli` only.
 It does not update runtime packages globally.
 It also prints clean errors without raw stack traces when run outside an app root.
 
+### `sc update project`
+
+Updates the current Sculptor project to the latest available Sculptor release line.
+
+Behavior:
+
+- queries the latest published `@sculptor/core` version
+- compares it with the current project version
+- requires `--force` for major upgrades
+- warns before minor and patch upgrades and asks for confirmation
+- updates the project-local Sculptor package versions and then reinstalls dependencies
+
+Examples:
+
+```bash
+sc update project
+sc update project --force
+```
+
 ## App Root Rule
 
 The CLI only allows certain commands outside a Sculptor app root:
@@ -178,6 +197,7 @@ The CLI only allows certain commands outside a Sculptor app root:
 - `sc version`
 - `sc doctor`
 - `sc update`
+- `sc update project` when you are inside a Sculptor app root
 
 The runtime commands require `sculptor.json` in the current app root.
 
@@ -231,6 +251,7 @@ The CLI only allows certain commands outside a Sculptor app root:
 - `sc version`
 - `sc doctor`
 - `sc update`
+- `sc update project` when you are inside a Sculptor app root
 
 The runtime commands require `sculptor.json` in the current app root.
 
