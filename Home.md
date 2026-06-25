@@ -25,6 +25,7 @@ Future changes should stay additive and backwards-conscious.
 - calm diagnostics with `sc doctor`
 - `sc update` scoped to the global CLI only
 - `sc update project` for version-aware project upgrades
+- `sc report` for support and issue reporting
 - clean framework errors instead of raw Express HTML pages
 
 ## Quick Start

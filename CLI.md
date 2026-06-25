@@ -167,6 +167,26 @@ Updates the globally installed `@sculptor/cli` only.
 It does not update runtime packages globally.
 It also prints clean errors without raw stack traces when run outside an app root.
 
+### `sc help`
+
+Prints terminal-friendly help output instead of raw markdown.
+
+Behavior:
+
+- highlights headings and inline code for readability in TUI terminals
+- includes links to the GitHub wiki, npm org page, and public guide
+
+### `sc report`
+
+Prints support and reporting links for the current release line.
+
+Behavior:
+
+- shows the GitHub issues page
+- shows the support email address
+- shows the learn-more page
+- includes the wiki, npm org page, and guide links
+
 ### `sc update project`
 
 Updates the current Sculptor project to the latest available Sculptor release line.
@@ -197,6 +217,7 @@ The CLI only allows certain commands outside a Sculptor app root:
 - `sc version`
 - `sc doctor`
 - `sc update`
+- `sc report`
 - `sc update project` when you are inside a Sculptor app root
 
 The runtime commands require `sculptor.json` in the current app root.
@@ -251,6 +272,7 @@ The CLI only allows certain commands outside a Sculptor app root:
 - `sc version`
 - `sc doctor`
 - `sc update`
+- `sc report`
 - `sc update project` when you are inside a Sculptor app root
 
 The runtime commands require `sculptor.json` in the current app root.

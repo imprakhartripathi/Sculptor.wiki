@@ -62,9 +62,29 @@ app.use(compression());
 app.disable("x-powered-by");
 ```
 
+## What does `sc help` show?
+
+`sc help` renders terminal-friendly help output with highlighted headings and inline code.
+
+It also includes links to:
+
+- the GitHub wiki
+- the npm org page
+- the public guide
+
+## What does `sc report` do?
+
+`sc report` prints the support links for the current release line:
+
+- GitHub issues
+- support email
+- learn-more page
+
 ## How does project updating work?
 
 `sc update project` checks the latest published Sculptor version, warns before upgrading, and requires `--force` for major upgrades.
+
+Each Sculptor package is compared and updated individually so patch and minor changes can move independently.
 
 ## Does `req.ctx` exist by default?
 
