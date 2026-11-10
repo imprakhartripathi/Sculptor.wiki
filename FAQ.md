@@ -46,7 +46,7 @@ The runtime packages are:
 - `@sculptor/template-registry`
 - `@sculptor/cli`
 
-These are the current `v1.1.0` release packages, with the native Express builder and automatic root discovery included in `@sculptor/core`.
+These are the current `v1.2.0` release packages. The router includes parameter-local controller injection, codecs, validators, optional parameters, and typed input errors; core retains the native Express builder and automatic root discovery.
 
 ## How do I configure native Express middleware?
 

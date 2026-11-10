@@ -230,7 +230,11 @@ Generates framework resources.
 sc generate controller user
 sc g r user
 sc g pkg user
+sc g codec uuid
+sc g validator isPositive
 ```
+
+Codec and validator helpers are written directly to the detected package root when a package target is supplied. Outside a package, they are written under project-root `codec/` and `validator/` directories, created automatically when needed.
 
 ## Aliases
 

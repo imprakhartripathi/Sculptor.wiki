@@ -49,6 +49,9 @@ The `v1.1.0` release docs treat it as the place where:
 `@sculptor/router` turns decorated controllers and functional routers into an Express router.
 
 - controller classes are scanned for route metadata
+- parameter decorators contribute metadata that the central resolver applies only at their argument indexes
+- undecorated controller parameters retain the v1.1 `(req, res, next)` positions
+- keyed route-parameter injection is checked against the controller prefix and method path
 - functional routers are mounted directly
 - duplicate route registrations are rejected before startup
 

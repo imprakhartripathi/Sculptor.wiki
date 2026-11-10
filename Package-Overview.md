@@ -2,7 +2,7 @@
 
 SculptorTS is split into small packages with clear responsibilities.
 
-This page describes the `v1.1.0` release package line.
+This page describes the current `v1.2.0` release package line.
 
 ## Packages
 
@@ -29,9 +29,11 @@ This page describes the `v1.1.0` release package line.
 
 ### `@sculptor/router`
 
-- defines controller decorators
+- defines controller decorators, including request parameter decorators
 - defines `FunctionalRouter(prefix)`
 - scans decorated controllers
+- resolves decorated parameters with codecs, validators, and optional handling
+- validates keyed request parameters against full controller route patterns
 - assembles Express routers
 - detects duplicate route registrations before startup
 
@@ -54,7 +56,7 @@ This page describes the `v1.1.0` release package line.
 
 - scaffolds apps
 - runs app commands
-- generates controllers, services, repositories, middleware, types, routes, and packages
+- generates controllers, services, repositories, middleware, types, routes, packages, codecs, and validators
 - manages config commands
 - manages package registry sync and diagnostics
 - generates `AGENTS.md`

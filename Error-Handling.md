@@ -24,6 +24,9 @@ flowchart TD
 - middleware throws are wrapped before they reach Express defaults
 - bootstrap errors use framework error types instead of raw generic errors
 - the framework sends a JSON error response even when no error hook is provided
+- `CodecError`, `ValidationError`, and `MissingParameterError` represent invalid or missing request input and use HTTP 400
+
+Parameter errors expose `kind`, `code`, `message`, `reason`, and `statusCode`. Core adapts `statusCode` into the existing framework `status` field while preserving the error kind and code.
 
 ## Response Shape
 

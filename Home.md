@@ -2,7 +2,7 @@
 
 SculptorTS is a TypeScript-first, Express-based framework for building APIs with decorator controllers, functional routers, or both together.
 
-The current `v1.1.0` release line adds a native Express builder, automatic app root discovery, and builder-based startup while keeping `v1.0.x` startup paths working unchanged.
+The current `v1.2.0` release line adds explicit, parameter-local request injection for class-based controllers, runtime codecs and validators, typed input errors, and codec/validator generators. It builds on the native Express builder and automatic app root discovery introduced in v1.1.
 
 Future changes should stay additive and backwards-conscious.
 

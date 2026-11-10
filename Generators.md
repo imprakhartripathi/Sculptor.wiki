@@ -50,6 +50,15 @@ Default behavior:
 - generated services and repositories use explicit decorators in the current release line
 - functional generation emits function-based services, repositories, route handlers, and package factories
 
+## Codec and Validator
+
+```bash
+sc g codec uuid
+sc g validator isPositive
+```
+
+Outside a package, codecs are generated under `codec/` and validators under `validator/` at the project root. With a package target, each helper is generated directly in the detected package root.
+
 ## Service
 
 ```bash
